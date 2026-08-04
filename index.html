@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse — Тайны Вселенной и Микрокосма</title>
+    <style>
+        :root {
+            --bg-color: #03030c;
+            --text-color: #f0f4f8;
+            --accent-purple: #8a2be2;
+            --accent-cyan: #00ffff;
+            --accent-orange: #ff4500;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: backgroundScroll 150s linear infinite;
+        }
+
+        @keyframes backgroundScroll {
+            from { background-position: 0 0, 40px 60px, 130px 270px; }
+            to { background-position: 550px 1100px, 390px 760px, 630px 1170px; }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            z-index: 1000;
+            background: rgba(3, 3, 12, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #b0c4de;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.6);
+        }
+
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-cyan);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.05);
+        }
+
+        .graphic-container {
+            width: 100%;
+            height: 200px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CSS-Art: Чёрная Дыра */
+        .art-blackhole {
+            width: 80px;
+            height: 80px;
+            background: #000;
+            border-radius: 50%;
+            box-shadow: 0 0 0 8px rgba(0,0,0,1),
+                        0 0 20px 15px var(--accent-orange),
+                        0 0 40px 30px rgba(138, 43, 226, 0.5);
+            position: relative;
+            animation: orbit-rotate 20s linear infinite;
+        }
+        .art-blackhole::before {
+            content: '';
+            position: absolute;
+            top: -20px; left: -40px; right: -40px; bottom: -20px;
+            border-radius: 50%;
+            border-top: 4px solid var(--accent-orange);
+            transform: rotateX(70deg);
+        }
+
+        /* CSS-Art: Галактика */
+        .art-galaxy {
+            width: 120px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: radial-gradient(circle, #fff, var(--accent-purple), transparent);
+            transform: rotate(-20deg);
+            position: relative;
+            animation: orbit-rotate 25s linear infinite;
+        }
+        .art-galaxy::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 5px; left: -10px;
+            border-radius: 50%;
+            border-bottom: 3px solid var(--accent-cyan);
+            opacity: 0.5;
+        }
+
+        /* CSS-Art: Атом */
+        .art-atom {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent-cyan);
+            position: relative;
+        }
+        .atom-orbit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 120px;
+            height: 40px;
+        }
+        .atom-orbit:nth-child(1) { transform: rotate(0deg); }
+        .atom-orbit:nth-child(2) { transform: rotate(60deg); }
+        .atom-orbit:nth-child(3) { transform: rotate(120deg); }
+
+        @keyframes orbit-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card p {
+            color: #a0aec0;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+        }
+        .price span {
+            font-size: 1rem;
+            color: #718096;
+            margin-left: 8px;
+            text-decoration: line-through;
+        }
+
+        /* Интерактивная Сингулярность */
+        .interactive-box {
+            background: radial-gradient(circle at center, rgba(138,43,226,0.1) 0%, transparent 70%);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .singularity-trigger {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #000 30%, #110022 60%, var(--accent-purple) 100%);
+            border-radius: 50%;
+            margin: 30px auto;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.4);
+            transition: all 0.5s ease;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .singularity-trigger:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px var(--accent-cyan);
+        }
+
+        .singularity-trigger span {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Модальное окно */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 3, 12, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #0d0d21;
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: none; border: none;
+            color: #fff; font-size: 24px; cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #a0aec0;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .payment-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        /* Подвал */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 40px 50px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            background: #020208;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            nav { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CosmoVerse</div>
+        <nav>
+            <a href="#courses">Курсы</a>
+            <a href="#simulator">Сингулярность</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Исследуй Всё:<br>От Атома до Черных Дыр</h1>
+        <p>Погрузитесь в захватывающее путешествие сквозь пространство, время и квантовую реальность. Профессиональные курсы об устройстве Вселенной.</p>
+        <button class="btn" onclick="scrollToElement('courses')">Начать погружение</button>
+    </section>
+
+    <section id="courses">
+        <h2 class="section-title">Масштабы Вселенной</h2>
+        <div class="grid">
+            
+            <!-- Карточка 1: Черные Дыры -->
+            <div class="card">
+                <div class="graphic-container">
+                    <div class="art-blackhole"></div>
+                </div>
+                <h3>Горизонт Событий</h3>
+                <p>Физика черных дыр, гравитационное замедление времени, сингулярность и излучение Хокинга. Поймите, что происходит там, откуда не возвращается даже свет.</p>
+                <div class="price">4 900 ₽ <span>7 500 ₽</span></div>
+                <button class="btn" onclick="openOrderModal('Горизонт Событий', 4900)">Купить курс</button>
+            </div>
+
+            <!-- Карточка 2: Галактика -->
+            <div class="card">
+                <div class="graphic-container">
+                    <div class="art-galaxy"></div>
+                </div>
+                <h3>Эволюция Галактик</h3>
+                <p>От Большого взрыва до крупномасштабной структуры космоса. Изучите Млечный Путь, поведение темной материи и бесконечное расширение пространства.</p>
+                <div class="price">5 400 ₽ <span>8 900 ₽</span></div>
+                <button class="btn" onclick="openOrderModal('Эволюция Галактик', 5400)">Купить курс</button>
+            </div>
+
+            <!-- Карточка 3: Атомы -->
+            <div class="card">
+                <div class="graphic-container">
+                    <div class="art-atom">
+                        <div class="atom-orbit"></div>
+                        <div class="atom-orbit"></div>
+                        <div class="atom-orbit"></div>
+                    </div>
+                </div>
+                <h3>Микрокосм: Мир Атомов</h3>
+                <p>Фундамент всего сущего. Квантовая электродинамика, строение ядра, элементарные частицы и то, как законы микромира формируют мегамир.</p>
+                <div class="price">3 900 ₽ <span>6 000 ₽</span></div>
+                <button class="btn" onclick="openOrderModal('Микрокосм: Мир Атомов', 3900)">Купить курс</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="simulator">
+        <h2 class="section-title">Интерактивная Сингулярность</h2>
+        <p style="text-align: center; max-width: 600px; margin: -30px auto 40px; color: #a0aec0;">
+            Нажмите на объект ниже, чтобы активировать гравитационный коллапс и искривить пространство-время вашего браузера.
+        </p>
+        <div class="interactive-box">
+            <div class="singularity-trigger" id="singularity" onclick="collapseSpaceTime()">
+                <span>Активировать</span>
+            </div>
+            <p id="simulator-status" style="font-weight: 600; color: var(--accent-cyan); height: 24px;"></p>
+        </div>
+    </section>
+
+    <section id="contact" style="max-width: 600px;">
+        <h2 class="section-title">Обратная связь</h2>
+        <form onsubmit="handleContactForm(event)">
+            <div class="form-group">
+                <label>Ваше Имя</label>
+                <input type="text" required placeholder="Илон Маск">
+            </div>
+            <div class="form-group">
+                <label>Электронная почта</label>
+                <input type="email" required placeholder="mars@spacex.com">
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Получить консультацию</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CosmoVerse. Проект создан для изучения глубин космоса и законов физики.</p>
+    </footer>
+
+    <!-- Модалка оплаты -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            <h3 id="modalTitle" style="margin-bottom: 10px; font-size: 20px;">Оформление заказа</h3>
+            <p id="modalPrice" style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 25px;"></p>
+            
+            <form onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Email для доступа к курсу</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Номер карты</label>
+                    <input type="text" required placeholder="4242 4242 4242 4242" pattern="[0-9 ]{16,19}">
+                </div>
+                <div class="payment-row">
+                    <div class="form-group">
+                        <label>Срок действия</label>
+                        <input type="text" required placeholder="MM/YY" pattern="[0-9/]{5}">
+                    </div>
+                    <div class="form-group">
+                        <label>CVC</label>
+                        <input type="password" required placeholder="123" pattern="[0-9]{3}">
+                    </div>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Оплатить курс</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function scrollToElement(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Логика Модального Окна заказа
+        const modal = document.getElementById('orderModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+
+        function openOrderModal(courseName, price) {
+            modalTitle.innerText = `Курс: ${courseName}`;
+            modalPrice.innerText = `К оплате: ${price.toLocaleString('ru-RU')} ₽`;
+            modal.classList.add('active');
+        }
+
+        function closeOrderModal() {
+            modal.classList.remove('active');
+        }
+
+        function processPayment(e) {
+            e.preventDefault();
+            alert('💳 Имитация шлюза Stripe/ЮKassa:\n\nПлатеж успешно обработан! Доступ к курсу отправлен на указанный Email.');
+            closeOrderModal();
+        }
+
+        // Интерактивный симулятор
+        let collapsed = false;
+        function collapseSpaceTime() {
+            const trigger = document.getElementById('singularity');
+            const status = document.getElementById('simulator-status');
+            
+            if (!collapsed) {
+                trigger.style.boxShadow = '0 0 100px 30px #ff4500';
+                trigger.style.background = '#000';
+                trigger.style.transform = 'scale(0.4)';
+                status.innerText = 'Пространство искривлено. Запущена сингулярность черной дыры!';
+                collapsed = true;
+            } else {
+                trigger.style.boxShadow = '0 0 30px rgba(138, 43, 226, 0.4)';
+                trigger.style.background = 'radial-gradient(circle, #000 30%, #110022 60%, var(--accent-purple) 100%)';
+                trigger.style.transform = 'scale(1)';
+                status.innerText = 'Вселенная вернулась в равновесие.';
+                collapsed = false;
+            }
+        }
+
+        // Форма контактов
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('🚀 Заявка принята! Наш астрофизик свяжется с вами для консультации.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
